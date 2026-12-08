@@ -2,7 +2,7 @@
 
 **Ray's fork of [Lauren Tan’s pstack](https://github.com/cursor/plugins/tree/main/pstack).** [`/ray-mode`](./skills/ray-mode/SKILL.md) is a short entry to [`/poteto-mode`](./skills/poteto-mode/SKILL.md). The latter keeps its upstream name, but the router, playbooks, and delegate instructions in this checkout use Ray’s defaults. Neither name switches back to stock pstack.
 
-Try the distinction on a real bug: “Why did a cancelled job still write its result?” gets an explanation, not an edit. “Fix it” gets a trace to the code that owns the write and a proposed fix before editing. If ownership, behavior, or scope is still undecided, the agent waits for that choice. Once the direction is approved, it implements and verifies without asking again.
+“Why did a cancelled job still write its result?” gets an explanation, not an edit. “Fix it” authorizes a fix. If a test already says cancelled jobs must not write, the agent traces the write, states the fix and its evidence, then implements and verifies it. Choosing where to enforce that rule is part of the job. The agent asks if the intended cancellation behavior is genuinely undecided, it needs permission beyond the request, or you asked to review before edits.
 
 The playbooks and principles originate with [Lauren “poteto” Tan](https://x.com/poteto): “if you want to go fast, go deep first.”
 
@@ -123,7 +123,7 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
 | [`/ketchup`](./skills/ketchup/SKILL.md) | you want what changed in this chat since your last message, in plain words and small visuals, with every item waiting on you listed and decidable from the reply alone, even when that makes the reply long. |
 | [`/ketchup-video`](./skills/ketchup-video/SKILL.md) | you want the `/ketchup` catch-up as a short subtitled video of slides, with the calls waiting on you as text under it. |
 | [`/blast-radius`](./skills/blast-radius/SKILL.md) | you have a small-looking change and want to know what else it could break, with the one fact it's safe because of proven by running code, not asserted. |
-| [`/architect`](./skills/architect/SKILL.md) | you need to decide what callers can rely on or which part of the code owns a decision. |
+| [`/architect`](./skills/architect/SKILL.md) | you need to decide what callers can rely on or which part of the code owns a decision. for a consequential choice, it compares credible designs on the same hard case and picks one. |
 | [`/arena`](./skills/arena/SKILL.md) | you want N parallel attempts at the same thing, then to grab the best parts of each. |
 | [`/swarm`](./skills/swarm/SKILL.md) | you want N parallel workers across different slices or races, then one aggregated report. |
 | [`/interrogate`](./skills/interrogate/SKILL.md) | you have a diff and want different models to try to break it, keeping only findings a run proves. |
@@ -138,7 +138,7 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
 | [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
 | [`/no-comments`](./skills/no-comments/SKILL.md) | strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints. |
 | [`/typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | you're reading or editing typescript. grounds the type-system-discipline principle in syntax. |
-| [`/figure-it-out`](./skills/figure-it-out/SKILL.md) | you want a playbook, or several unknowns need to be settled in order. if one read or reproduction answers the question, it reports that evidence. |
+| [`/figure-it-out`](./skills/figure-it-out/SKILL.md) | you want a playbook, or several unknowns need to be settled in order. if one read or reproduction answers the question, it reports that evidence. otherwise it defines what would count as done, records a baseline, tests the riskiest assumption first, and checks the outcome with independent evidence. |
 | [`/show-me-your-work`](./skills/show-me-your-work/SKILL.md) | you want a reviewable decision trail. logs decisions to a tsv you can commit. |
 | [`/create-verification-skill`](./skills/create-verification-skill/SKILL.md) | your project has no scripted way to prove app behavior. generates a project-local verify skill with a feature map, for any language or platform. |
 | [`/maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | your verify skill's feature map has drifted from the app. source wave + one live pass, at most one PR of proven corrections. |
@@ -239,7 +239,7 @@ twenty-four short skills, one principle each. `poteto-mode` indexes them inline 
 | [test-behavior-not-implementation](./skills/principle-test-behavior-not-implementation/SKILL.md) | verification | Apply when you write, change, or keep a test. Assert what the code's users can observe, so the test fails when that behavior breaks and keeps passing when only the internals change. |
 | [explain-the-number](./skills/principle-explain-the-number/SKILL.md) | verification | Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think. |
 | [guard-the-context-window](./skills/principle-guard-the-context-window/SKILL.md) | delegation | Route bulk to subagents; keep summaries in the main thread, not raw payloads. |
-| [never-block-on-the-human](./skills/principle-never-block-on-the-human/SKILL.md) | delegation | Investigate facts independently. Ask about unsettled choices that matter, then carry out the chosen direction without asking again. |
+| [never-block-on-the-human](./skills/principle-never-block-on-the-human/SKILL.md) | delegation | Make in-scope technical choices from the evidence. Ask about unresolved product intent or missing permission, and honor explicit review stops. |
 | [encode-lessons-in-structure](./skills/principle-encode-lessons-in-structure/SKILL.md) | meta | Encode the rule as a lint, metadata flag, runtime check, or script instead of more text. |
 
 </details>

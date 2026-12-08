@@ -61,7 +61,7 @@ The verification principles define what counts as proof:
 The delegation principles keep parallel work sane:
 
 - [Guard the Context Window](../../skills/principle-guard-the-context-window/SKILL.md) routes bulk reading to subagents and keeps findings in the main chat.
-- [Never Block on the Human](../../skills/principle-never-block-on-the-human/SKILL.md) avoids asking about facts the agent can check or decisions you've already made. A choice that changes scope or behavior is still yours.
+- [Never Block on the Human](../../skills/principle-never-block-on-the-human/SKILL.md) leaves in-scope technical choices with the agent. It states the proposed fix and its evidence, then proceeds. It asks when product intent is unresolved, permission is missing, or you've requested a review stop.
 
 And one meta principle:
 

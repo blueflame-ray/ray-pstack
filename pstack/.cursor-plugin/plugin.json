@@ -1,7 +1,7 @@
 {
 	"name": "pstack",
 	"displayName": "Ray's pstack",
-	"version": "0.15.52-ray.1",
+	"version": "0.15.52-ray.2",
 	"description": "Ray's fork of Lauren Tan's engineering playbooks: trace the cause, settle ownership, and verify the smallest sufficient change.",
 	"author": {
 		"name": "Lauren Tan"

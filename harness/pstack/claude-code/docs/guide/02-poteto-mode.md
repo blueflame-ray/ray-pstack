@@ -38,7 +38,7 @@ You don't write a spec. You say what's wrong or what you want, plus anything you
 /poteto-mode users get two notifications after a retry. repro first, then fix and verify.
 ```
 
-That's a Bug fix prompt. The agent traces one retry to the code that decides whether to notify, then proposes the smallest fix there. If a second retry can overlap the first, the check should force that order. The agent pauses for a choice that changes behavior, ownership, or scope; it doesn't ask twice once the direction is settled.
+That's a Bug fix prompt. Suppose the agent reproduces two retries that both pass the “not yet sent” check. It says what it will change and why, makes the fix, and forces the same overlap to verify that only one notification goes out. Your request, the code, tests, or an earlier decision can settle the intended behavior; you can also leave the implementation choice to the agent. Neither case needs another approval. It pauses if only you can settle what users should see, if the fix needs permission you haven't given, or if you asked to review first.
 
 ## What goes in a prompt
 

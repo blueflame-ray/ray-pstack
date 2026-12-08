@@ -85,7 +85,7 @@ The contract above drives one task to one finish condition. Some nights hold mor
 /poteto-mode autopilot these five changes, but don't merge. i'll land them in the morning.
 ```
 
-A migration that spans several playbooks can use [`/figure-it-out`](../../skills/figure-it-out/SKILL.md). It starts with the riskiest unknown and checks the actual result of each step. If a worker could pass the check while missing the goal, an independent judge or a counterexample tests that gap:
+A migration with real unknowns can use [`/figure-it-out`](../../skills/figure-it-out/SKILL.md). It sets a finish condition that can fail, records the starting state with existing checks, and tests the riskiest assumption first. For a store migration, a count of zero old callers could pass even if the new store loses writes. A separate observation, such as reading back the records after a restart and comparing them with the baseline, checks that outcome. Use an independent reviewer if the evidence needs one; the separate observation itself can be enough. On a long run, the decision log ties each choice to its evidence.
 
 ```text
 /poteto-mode migrate every package to the new store. own it until each one is converted and merged. i'll check in twice a day.

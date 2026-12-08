@@ -59,7 +59,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 **Delegation**
 
 - **Guard the Context Window.** Context fills up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents, keep summaries in the main thread.
-- **Never Block on the Human.** Look up facts yourself; don't ask again about settled decisions. Surface a material behavior, ownership, or scope choice before choosing on the user's behalf.
+- **Never Block on the Human.** Own the engineering choice. Ask when evidence can't settle a decision that belongs to the user, not because there are two possible implementations.
 
 **Meta**
 
@@ -67,7 +67,9 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-Investigate without asking the user to do the lookup. If two plausible fixes differ in what users see, who owns the data, or how wide the change is, give a concrete example and your recommendation. Wait for that decision unless the user has made it or delegated it. A reversible patch can still be the wrong design. If evidence disproves the approach, remove your workaround and return to what failed.
+For requested implementation, establish the intended outcome from the request, caller contract, tests, and prior decisions. State the proposed fix and the evidence, then implement and verify it. Choose among in-scope technical alternatives yourself. If evidence conflicts, investigate the discrepancy rather than treating the buggy behavior as the requirement.
+
+For example, if Cancel targets the selected job and the worker picks the newest row, pass the selected ID through and test two overlapping jobs. Don't ask which ID to use. If the record doesn't say whether Cancel should also stop *future retries*, and the fix depends on that answer, explain the difference and ask that one question. Respect an explicit “show me the plan first” stop; a read-only request stays read-only.
 
 After “go with that,” implement and verify without seeking another approval. “Watch until CI finishes” means watch to the result; “fix it and get it green” includes repairs. Neither means merge. Posting, opening a PR, deploying, destructive changes, and shipping belong to the requested outcome or an existing grant, not to an automatic final step. Respect the repo's delivery conventions.
 

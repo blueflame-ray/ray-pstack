@@ -12,9 +12,9 @@ The two most common design mistakes are taking the agent's first design and poli
 /architect design the import pipeline before writing any code. i care most about how callers use it.
 ```
 
-[`/architect`](../../skills/architect/SKILL.md) traces one representative input from the caller to the code that owns the state. If the owner and the caller's contract are clear and won't change, it follows the existing design. If there's a choice, it walks the same hard case through the plausible alternatives: who knows enough to decide, who can write, and what must the caller remember?
+An exact edit skips `/architect`. For a consequential design choice, [`/architect`](../../skills/architect/SKILL.md) traces one input from the caller to the code that owns the state, compares credible designs on the same hard case, and picks one. For example, should the caller or the store prevent duplicate imports? If a write succeeds but its reply is lost, the caller can't tell whether to retry. Put duplicate detection in the store, where the saved record is visible.
 
-A design request gives you a recommendation and its tradeoffs. It doesn't start implementation unless you asked for that too.
+A design request stops at that recommendation. If you also asked for implementation, the agent proceeds with the in-scope choice unless it needs a product decision, lacks permission, or you asked to review first.
 
 ## Fan out attempts with `/arena`
 

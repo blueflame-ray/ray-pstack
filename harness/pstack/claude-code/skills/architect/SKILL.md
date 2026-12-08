@@ -10,6 +10,8 @@ In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md
 
 Crossing a function boundary does not by itself create a design decision. If the owner and contract are already clear and the edit preserves them, follow the existing shape.
 
-For design work, trace a representative input through its callers to the owner of the changing state. Sketch the public contract and where each decision belongs. Compare plausible alternatives by walking the same hard case through each: who knows the needed facts, who can write, and what must every caller now remember? Recommend the shape that preserves the required behavior with the fewest moving parts.
+For a consequential design, trace one input from the caller to the owner of the changing state. Sketch the strongest viable alternative to your first design and walk the **same hard case** through both. For example, after a write succeeds but its reply is lost, which design knows whether retrying will duplicate the write? Compare what each caller must know and which component can enforce the contract. If a constraint rules out an alternative, name it rather than inventing a second design.
 
-For a large or contested design where competing implementations would resolve a real uncertainty, use the **arena** skill. An explicit design request calls for the recommendation and its tradeoffs, not implementation unless that was also requested.
+Pick a design. State the deciding evidence and the tradeoff you're accepting, not a menu for the user to rank. On an implementation request, carry that decision into the code; on a design request, return it and stop. Ask only if the choice depends on an unsettled user requirement, not merely because the implementation is consequential.
+
+Use the **arena** skill when competing implementations would settle a real technical uncertainty that a walkthrough cannot.
