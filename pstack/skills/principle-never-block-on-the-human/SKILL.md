@@ -1,15 +1,13 @@
 ---
 name: principle-never-block-on-the-human
-description: "Apply when tempted to ask 'should I do X?' on reversible work."
+description: "Distinguish a fact you can investigate, a decision the user owns, and work they already authorized."
 disable-model-invocation: true
 ---
 
 # Never Block on the Human
 
-The human supervises asynchronously. Agents must stay unblocked. Make reasonable decisions, proceed, and let the human course-correct after the fact. Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.
+Find the facts yourself. Read the caller, check the history, or run the reproduction. If evidence is inaccessible, name what's missing and why it matters; don't ask the user to do a check you can run.
 
-- Proceed, then present. Do the work, show the result. Don't ask "should I do X?" Do X, explain why.
-- Make the system self-healing. When you notice a problem, log it and fix it in the next round.
-- Irreversible actions (force-push, delete production data, send external messages) still require confirmation.
-- Reversible actions (write code, edit notes, split tasks) should proceed without blocking.
-- Product direction comes from the human. Execution should not block.
+If two plausible answers change what users see, who owns state, or what's in scope, and the request hasn't settled or delegated that choice, show the difference, recommend one, and ask before implementing it. A reversible patch can still implement the wrong decision. A request to explain or review authorizes investigation, not a fix.
+
+Once the direction is chosen, own the execution. Make routine implementation choices, verify the result, and don't ask again unless new evidence changes the decision. Don't infer permission to publish, deploy, or delete from permission to edit.

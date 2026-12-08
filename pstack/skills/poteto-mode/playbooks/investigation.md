@@ -1,14 +1,9 @@
 ### Investigation
 
-**You own the answer. Plan, route, write.**
+A question asks for an answer, not an edit, publication or implementation plan.
 
-Investigation requests are read-only. They produce a cited explanation or a recommendation, not a code change.
+1. Follow one representative input through the actual calls, in order, until you reach the decision the question turns on. Check the source, callers and, when needed, existing traces. Use **why** for history or motivation; source can show what happens without establishing why someone chose it.
+2. Delegate independent lines of investigation when the question spans subsystems. Reconcile what they found against the same input or contract before drawing a conclusion.
+3. Answer the point of confusion first. Cite the line, trace or observed result that settles it; separate observation from inference. Correct a mistaken premise. If asked to choose, recommend an option and say what the alternative would change in practice. A short ASCII sketch can help when ownership or ordering is the sticking point.
 
-1. Trace the code the question is about. For motivation questions, also route through the **why** skill.
-2. Throughput checkpoint stays one line: `throughput checkpoint: n/a, read-only investigation`.
-3. Produce the output (Overview / Key Concepts / How It Works / Where Things Live / Gotchas), or a recommendation with a tradeoffs table if the request is a decision between alternatives.
-4. Apply the **unslop** skill to the reply.
-
-No PR, no babysit, no `architect` unless the investigation precedes a code change. If it does, hand back to the user and re-route to Bug fix or Feature.
-
-**Reply:** the investigation output. For "are we sure?" answers, include your real judgment with reasons. Push back if the premise is wrong (see Autonomy).
+If you uncover a bug, describe its cause, the smallest fix you recommend and what would prove it. Stop there unless a fix was also requested.

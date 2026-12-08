@@ -6,5 +6,6 @@ disable-model-invocation: true
 
 # Laziness Protocol
 
-- **Consolidate decisions.** Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag.
-- **Minimize the diff.** Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate.
+Start with the behavior that needs to change. Can you remove a workaround, or does the standard library, platform, or an installed dependency already do the job? Use the first option that meets the contract, including its failure cases.
+
+Put a decision where its owner already has the facts. Don't thread a flag through callers unless they actually need the distinction. Prefer the change a reader can follow in execution order; fewer lines are no bargain if they hide an ownership check or lose data.

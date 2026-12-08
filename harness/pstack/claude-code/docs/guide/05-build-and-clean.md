@@ -10,6 +10,8 @@ A bug prompt states the symptom and asks for a reproduction first:
 /poteto-mode this command emits two records after a retry. repro first, then fix and verify.
 ```
 
+Trace the duplicate back to the write that should have happened only once. Propose the fix there before editing. If two retries can pass the same check before either writes, force that ordering and compare the stored records before and after the fix. That's the baseline for this bug; no performance measurement is needed. If you can't reproduce the duplicate, narrow the trigger or inspect an existing trace before claiming a cause.
+
 A feature prompt states the behavior and what must not change:
 
 ```text
@@ -28,9 +30,9 @@ A perf prompt states the measurement, not an impression:
 /poteto-mode startup takes 1.8s on this fixture. trace it, fix the measured cause, show me before and after.
 ```
 
-Each of these routes to its playbook ([Bug fix](../../skills/poteto-mode/playbooks/bug-fix.md), [Feature](../../skills/poteto-mode/playbooks/feature.md), [Refactoring](../../skills/poteto-mode/playbooks/refactoring.md), [Perf issue](../../skills/poteto-mode/playbooks/perf-issue.md)), and the playbook supplies the steps you didn't type: reproduce before fixing, name the data shape before implementing, pin behavior before restructuring, profile before optimizing.
+Each of these routes to its playbook ([Bug fix](../../skills/poteto-mode/playbooks/bug-fix.md), [Feature](../../skills/poteto-mode/playbooks/feature.md), [Refactoring](../../skills/poteto-mode/playbooks/refactoring.md), [Perf issue](../../skills/poteto-mode/playbooks/perf-issue.md)). Reproduce before fixing, trace the existing behavior before adding to it, pin behavior before restructuring, and measure before optimizing.
 
-For sustained improvement of one number, there's the [Hillclimb playbook](../../skills/poteto-mode/playbooks/hillclimb.md). Give it the metric, a target, and a floor on attempts, and it loops one hypothesis at a time with a frozen measurement harness. It keeps wins and reverts everything else.
+For sustained improvement of one number, there's the [Hillclimb playbook](../../skills/poteto-mode/playbooks/hillclimb.md). Give it the metric and a target, plus a budget or minimum attempt count if one matters. It checks each hypothesis with a frozen measurement harness, keeping wins and reverting changes that don't help.
 
 Both perf playbooks run [`/benchmark-checklist`](../../skills/benchmark-checklist/SKILL.md) on their numbers. Perf issue vets its baseline and every number after it, and Hillclimb vets its harness before freezing it. [Verify and ship](./06-verify-and-ship.md#vet-a-measured-number-with-benchmark-checklist) shows when to type it yourself.
 
@@ -48,7 +50,9 @@ When a bug has a cheap local test path, the whole prompt can be two words:
 /tdd implement
 ```
 
-In context, that's enough. [`/tdd`](../../skills/tdd/SKILL.md) writes the smallest test that fails for the intended reason, then the fix, then reruns the test. If a test would need broad harness setup or brittle mocks, the skill says so and uses the closest executable check instead. Don't force a test where a real command is stronger evidence.
+[`/tdd`](../../skills/tdd/SKILL.md) reuses a test that already exposes the bug or extends the nearest suitable test. Add a new one only if needed. Run it before the fix, confirm it fails for the intended reason, then fix and rerun. The proof is the two results, not two commits. Unit-test runs go to a separate agent when supported so you can keep steering the main chat.
+
+If a reliable test isn't practical, replay the closest executable check. If you explicitly asked for a regression test, that substitute is partial evidence, not the requested test.
 
 ## Load the TypeScript rules by name
 
@@ -56,7 +60,7 @@ In context, that's enough. [`/tdd`](../../skills/tdd/SKILL.md) writes the smalle
 
 ## Clean before you commit
 
-The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) runs `/deslop` on the diff before each commit, and poteto-mode applies [`/unslop`](../../skills/unslop/SKILL.md) to the PR description and commit bodies. `/deslop` ships in the `cursor-team-kit` plugin, not in pstack. If you don't have it, ask for the same outcome in plain words: remove narrating comments, unsupported guards, dead compatibility paths, and unrelated edits.
+When you're delivering a PR, the [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) checks the diff a reviewer will see. `/deslop` can help with that pass; it ships in `cursor-team-kit`, not in pstack. Without it, ask for the same outcome in plain words: remove narrating comments, unsupported guards, dead compatibility paths, and unrelated edits. Use [`/unslop`](../../skills/unslop/SKILL.md) for prose.
 
 For prose, `/unslop` takes a target and any extra rules you have:
 

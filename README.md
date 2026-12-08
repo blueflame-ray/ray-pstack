@@ -1,6 +1,6 @@
 # Cursor plugins
 
-**Looking for Ray's pstack?** Start with [Ray mode](./pstack/skills/ray-mode/SKILL.md). It uses [Lauren Tan's pstack](./pstack/README.md) for the playbooks and changes how the agent proposes fixes, proves behavior, and handles review. From a checkout, ask your agent: “Use `pstack/skills/ray-mode/SKILL.md` for this task.” No global install is needed.
+**Looking for Ray's pstack?** This fork adapts [Lauren Tan's pstack](https://github.com/cursor/plugins/tree/main/pstack). [`/ray-mode`](./pstack/skills/ray-mode/SKILL.md) is the short entry to the same customized router as [`/poteto-mode`](./pstack/skills/poteto-mode/SKILL.md). Ask a question and it answers without editing; ask for a fix and it traces the cause, proposes a change, and verifies the result. [Try the local fork in Cursor/Grok Build, Claude Code, or Codex](./pstack/README.md#try-this-fork). The stock plugin is available upstream.
 
 Official Cursor plugins for popular developer tools, frameworks, and SaaS products. Each plugin is a standalone directory at the repository root with its own `.cursor-plugin/plugin.json` manifest.
 

@@ -12,9 +12,9 @@ The two most common design mistakes are taking the agent's first design and poli
 /architect design the import pipeline before writing any code. i care most about how callers use it.
 ```
 
-[`/architect`](../../skills/architect/SKILL.md) traces every system the change touches first. Then it sketches two different shapes, each with types, signatures, and module boundaries, and picks the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. For a large or contested design, it runs `/arena` instead of sketching alone. If you want to see the design before any code, say so in the prompt.
+[`/architect`](../../skills/architect/SKILL.md) traces one representative input from the caller to the code that owns the state. If the owner and the caller's contract are clear and won't change, it follows the existing design. If there's a choice, it walks the same hard case through the plausible alternatives: who knows enough to decide, who can write, and what must the caller remember?
 
-The design isn't sacred once code starts. If the same workaround keeps coming back, `/architect` redesigns instead of patching around it.
+A design request gives you a recommendation and its tradeoffs. It doesn't start implementation unless you asked for that too.
 
 ## Fan out attempts with `/arena`
 
@@ -66,7 +66,7 @@ Read the Dropped list too. You can override the verdict.
 
 ## Prototype instead of debating
 
-Never take the first design. Ask for a few, and pick from evidence you can see:
+When an experiment can settle a real design choice, ask to see the alternatives. If the choice is already made, skip the prototypes.
 
 ```text
 /poteto-mode prototype a few options for the new dropdown menu. take screenshots or videos for me to compare.
@@ -100,7 +100,7 @@ pstack has no planning skill, on purpose. When you do want a written plan, ask f
 /poteto-mode turn this design into a plan. small verifiable PRs, each with its own verification steps.
 ```
 
-The [Multi-phase plan playbook](../../skills/poteto-mode/playbooks/multi-phase-plan.md) settles any remaining open questions by prototype, then writes one section per PR, each ending in proof that the change works. A passing test suite alone doesn't count as that proof. The plan is the deliverable. The playbook doesn't implement it, and execution starts only when you say go.
+The [Multi-phase plan playbook](../../skills/poteto-mode/playbooks/multi-phase-plan.md) gives each phase an outcome and a way to check it. For a requested PR stack, it also shows the landing order. If a probe would settle a technical unknown, the plan describes the probe; asking for a plan doesn't authorize prototype edits. Once you say go, the agent executes the agreed phases without asking again at each one.
 
 For a migration, state the bar in the prompt:
 
@@ -115,13 +115,13 @@ For a migration, state the bar in the prompt:
 You might be wondering whether every change needs this. No. Most changes need none of it. A rough ladder:
 
 - A small, finished change you're unsure about needs `/interrogate` alone.
-- A change that crosses function boundaries or moves ownership earns `/architect`, which brings `/arena` with it when the design is large or contested.
+- A new contract or unclear ownership can earn `/architect`. On a large or contested design, it uses `/arena` when competing implementations would settle a real uncertainty.
 - A standalone decision where independent attempts would help, like naming, formats, or an algorithm, is `/arena` directly.
 - A coverage matrix, set of parallel checks, or race with declared arms is `/swarm`.
 - An open question you could answer by running something, like a layout, a timing, or an approach, gets a prototype, not a debate.
 - A contested design that's expensive to reverse gets `/architect`, then `/interrogate` before shipping.
 - Work that spans several PRs gets a plan, written after the design settles.
 
-`/poteto-mode` already applies this ladder. Boundary-crossing work triggers `/architect` on its own, so you reach for these directly mainly when you want more or less scrutiny than the default.
+`/poteto-mode` chooses from these tools when they help settle a decision. A change that crosses an existing function boundary doesn't need a new design just for that reason.
 
 Next: [Build and clean the change](./05-build-and-clean.md).

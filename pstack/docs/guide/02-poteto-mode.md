@@ -1,6 +1,6 @@
 # Route work through `/poteto-mode`
 
-`/poteto-mode` is the front door. You give it a goal, it matches one of twenty-two playbooks, copies that playbook's steps into the todo list, and calls the other skills as the steps need them. In this page you learn what a good prompt looks like, and how little of one you actually need.
+`/ray-mode` and `/poteto-mode` lead to the same router in this fork. For nontrivial work it follows the matching playbook and calls the skills that help. A simple question gets a direct answer. An exact edit gets the change and a check, not a plan to approve.
 
 ![A dispatcher pulls a switch lever to route robots on rail handcars toward lit gates, under a /poteto-mode departure board listing BUG FIX, FEATURE, and INVESTIGATION.](./images/router.jpg)
 
@@ -11,21 +11,24 @@ flowchart TD
     A[Your prompt] --> B[poteto-mode]
     B --> C[Read the Principles section]
     C --> D{Match the task}
+    D -->|Simple question or exact edit| L[Answer or edit directly]
     D -->|Read-only question| E[Investigation]
+    D -->|PR status or comments| M[PR review]
     D -->|Defect| F[Bug fix]
     D -->|New behavior| G[Feature]
     D -->|Structure only| H[Refactoring]
     D -->|Measured slowness| I[Perf issue]
-    D -->|Large work or no match| J[figure-it-out]
+    D -->|Several unknowns to resolve in order| J[figure-it-out]
     E --> K[Verify and report]
     F --> K
     G --> K
     H --> K
     I --> K
     J --> K
+    M --> K
 ```
 
-The diagram shows the common routes. There are also playbooks for hillclimbing a metric, diagnosing runtime symptoms and captured traces, prototypes, visual parity, authoring and evaluating skills, autonomous runs, opening a PR, babysitting a PR or stack to merge-ready, shipping a verified stack, running a PR queue or a stack on autopilot, session pickup, pausing safely, multi-phase plans, and worktree cleanup. The [playbook directory](../../skills/poteto-mode/playbooks/) has the full set.
+The diagram shows the common routes. A PR status question or a request to discuss review feedback uses [PR review](../../skills/poteto-mode/playbooks/pr-review.md); it does not start watching the PR. Ask for Babysit to monitor it or Shipping to land it. The [playbook directory](../../skills/poteto-mode/playbooks/) has the full set.
 
 ## Say the goal, not the ceremony
 
@@ -35,7 +38,7 @@ You don't write a spec. You say what's wrong or what you want, plus anything you
 /poteto-mode users get two notifications after a retry. repro first, then fix and verify.
 ```
 
-That's a Bug fix prompt. "repro first" is a real constraint, not politeness, and the playbook honors it. Watch the todo list fill with the Bug fix steps.
+That's a Bug fix prompt. The agent traces one retry to the code that decides whether to notify, then proposes the smallest fix there. If a second retry can overlap the first, the check should force that order. The agent pauses for a choice that changes behavior, ownership, or scope; it doesn't ask twice once the direction is settled.
 
 ## What goes in a prompt
 
@@ -98,7 +101,7 @@ continue
 keep going until done
 ```
 
-Short works because the playbook holds the structure, and a Custom Mode keeps `/poteto-mode` in context on every turn. [Set up pstack](./01-setup.md#run-your-first-task) shows how to start one. Your words carry the intent, and the skill carries the rigor.
+Short works because the conversation already records the decision. In Cursor, a Custom Mode can keep `/poteto-mode` in context on every turn. [Set up pstack](./01-setup.md#run-your-first-task) shows how to start one.
 
 ## Switch tasks with "new task"
 
@@ -108,7 +111,7 @@ A long chat accumulates context from the last task. When you change subjects, sa
 /poteto-mode new task. figure out why the cache entry survives logout. don't change any code yet.
 ```
 
-"new task" tells `/poteto-mode` to re-match rather than continue the prior playbook. "don't change any code yet" pins this one to Investigation. Without those two phrases, a mode mid-Feature tends to treat your question as the next feature step.
+"new task" makes the change of subject explicit. A question about why the cache survives is read-only even without the final sentence; asking it doesn't authorize a cache fix.
 
 ## Give parallel work its own machine
 
@@ -120,7 +123,7 @@ When the work has to stay local, ask for a worktree up front:
 /poteto-mode new task. branch off <base> in a fresh worktree, then port the parser change there.
 ```
 
-Each task in its own branch and worktree means no agent stomps another's files. Worktrees cost disk and machine resources, so a laptop runs only a handful at once. The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) already works from a worktree for code changes, so mostly you only say this when a specific base or location matters.
+Each task in its own branch and worktree means no agent stomps another's files. Worktrees cost disk and machine resources, so a laptop runs only a handful at once. Name the base or location when it matters. Working in a branch isn't a request to open a PR.
 
 Worktrees accumulate. When disk gets tight, ask:
 
@@ -138,7 +141,7 @@ When you step away, say what done means and go:
 /poteto-mode im stepping away. keep going until the migration check reports zero old callers. log your decisions.
 ```
 
-Work you'll review later routes through [`/figure-it-out`](../../skills/figure-it-out/SKILL.md), which designs the run's phases and keeps a [`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md) decision log. [Run work while you sleep](./07-overnight.md) covers the full overnight contract.
+The [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md) keeps checking the finish condition and uses [`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md) to record decisions. If the migration spans several playbooks, [`/figure-it-out`](../../skills/figure-it-out/SKILL.md) orders the work around what needs proving first. [Run work while you sleep](./07-overnight.md) covers the full overnight contract.
 
 **Pitfall:** don't enumerate skills in your prompt ("use /architect, then /arena, then /interrogate..."). The playbook already sequences them, and a hand-written sequence usually reorders or drops steps the playbook would have kept. Name a skill only when you want to override a specific choice.
 

@@ -6,6 +6,6 @@ disable-model-invocation: true
 
 # Boundary Discipline
 
-Validate, narrow types, and handle errors where data crosses a system boundary (CLI args, config files, external APIs, network). Inside, trust the types: no re-validation and no redundant nil checks. Parse raw data into domain types at the boundary, and keep transport and framework types out of the public surface. Business logic lives in pure functions with no framework dependencies. The shell that calls them is thin.
+Parse raw inputs where they enter the system (CLI, config, network, storage). Give callers a domain value or a meaningful error, not a partially validated transport object. Keep framework details out of the business decision.
 
-Two tests. Is this data crossing a boundary right now? If not, the validation is redundant. Can this be a pure function the shell just calls? If yes, extract it.
+Ask what the first check actually proved. A parsed identifier does not need parsing again. Ownership read from a database, however, can change before a write. If a stale writer could overwrite the new owner's result, make the write conditional on the expected owner in the same operation. A second read followed by an unconditional write still leaves the race open.

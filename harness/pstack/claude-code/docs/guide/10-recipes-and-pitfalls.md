@@ -10,7 +10,7 @@ Prompts worth copying, then the mistakes everyone makes once. Swap in your own p
 use /how first to understand how this initialization works. then use /why to figure out why it broke recently.
 ```
 
-Mechanics first, history second. Each skill's report tells you which sources it searched, so you know what the answer is grounded in.
+Mechanics first, history second. `/how` points to the code that explains today's behavior; `/why` cites the record behind the change.
 
 ## Restate a noisy report before touching code
 
@@ -82,7 +82,7 @@ The qualifiers do real work. "don't change anything yet" keeps it read-only, and
 /poteto-mode repro this with /verify-<app>. if it repros on main, fix it and show me a video as proof.
 ```
 
-"if it repros on main" lets the run stop early when the bug is already gone. The video lets you check the fix before you read the diff.
+"if it repros on main" makes a fix conditional on reproducing the failure there. If it doesn't reproduce, report which case was tried and what's still unknown. The video lets you check a reproduced fix before you read the diff.
 
 ## Prove a property tests rarely reach
 
@@ -165,14 +165,14 @@ To watch the catch-up instead, run [`/ketchup-video`](../../skills/ketchup-video
 - **Enumerating skills in the prompt.** "use /architect then /arena then /interrogate" reorders steps the playbook already sequences. State the goal and constraints. Name a skill only to override a default.
 - **A vague finish condition.** "make it better" gives `/loop` nothing to check. Give a command or artifact that can pass or fail.
 - **Leading with your theory of the cause.** The agent searches wherever you pointed. Ask it to restate the problem first, then share your hunch.
-- **Taking the first design.** One attempt locks in the first shape the model thought of. Ask for prototypes or `/architect` and pick from evidence.
+- **Prototyping a settled choice.** Ask for alternatives when the evidence would change the design. Once a direction is chosen, implement and check it.
 - **Polishing an abstract plan.** Adversarial review of a plan with no code behind it invents risks that will never happen. Settle the open questions with prototypes, then review what got built.
 - **Parallel agents in one worktree.** They overwrite each other, and nobody can tell which agent changed what. Run them as cloud agents, or say "own worktree per attempt".
 - **Looping before you trust the loop.** A loop that can't verify its own work only makes unchecked work faster. Get the verification skill working first.
 - **Trusting an unvetted number.** A warm cache or a skipped code path can fake a speedup. Run `/benchmark-checklist` before the number goes anywhere.
 - **Correcting the same mistake by hand.** A correction in chat helps one run. `/correct` fixes the repo so no later run repeats it.
 - **Using `/arena` for coverage.** `/arena` repeats one design or code brief, then picks a base and grafts the best parts. `/swarm` partitions slices or declared race arms and aggregates one report.
-- **Accepting every review comment.** Bots and humans both file real catches and noise in one list. `/interrogate` keeps only the findings a rerun proves and lists what it dropped and why, and you can override either way.
+- **Treating a review comment as an instruction.** Use [PR review](../../skills/poteto-mode/playbooks/pr-review.md) to check whether the claim still holds and discuss a remedy. Choose which fixes to make or which outgoing comments to post.
 - **Treating `auto` as a model slug.** `auto` and `inherit-parent` mean "omit the model field so the subagent inherits the parent chat model." [Setup](./01-setup.md) covers the roles.
 - **Reporting success off a green build.** A build proves it compiles. Ask for the real command, flow, stored value, or profile, and expect the evidence in the reply.
 - **Writing a `SKILL.md` freehand.** Route it through the [Authoring or modifying a skill playbook](../../skills/poteto-mode/playbooks/authoring-a-skill.md) so validation and review happen.

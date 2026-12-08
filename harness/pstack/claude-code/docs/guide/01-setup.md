@@ -1,28 +1,24 @@
 # Set up pstack
 
-In this page you install the plugin, pick which models pstack uses, and run your first task. Setup is one command plus a short conversation.
+Start with a checkout of Ray's fork. You can try it without installing anything globally.
 
-## Install the plugin
+## Try the local checkout
 
-In a Cursor chat, run:
+- **Cursor / Grok Build:** Open the checkout and ask: “Read `pstack/skills/ray-mode/SKILL.md` and follow it. How does this repo generate its Claude Code plugin? No edits.”
+- **Claude Code:** From the checkout root, run `claude --plugin-dir ./harness/pstack/claude-code`. Ask `/pstack:ray-mode how does this repo generate its Claude Code plugin?` Commands from this plugin take a `pstack:` prefix. The [Claude Code adapter](../harness/claude-code.md) covers tool and model differences.
+- **Codex:** Start `codex` in the checkout and use the file-path prompt above. That reads the fork's instructions; it doesn't install slash commands or Cursor-specific tooling.
 
-```text
-/add-plugin pstack
-```
-
-Cursor confirms the plugin is installed.
-
-In Claude Code, run `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. Claude Code prefixes plugin commands, so each command in this guide takes a `pstack:` prefix there, such as `/pstack:setup-pstack`, which writes its model rule to `~/.claude/rules/pstack-models.md`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.
+[`/ray-mode`](../../skills/ray-mode/SKILL.md) leads to the same customized router as [`/poteto-mode`](../../skills/poteto-mode/SKILL.md). The [official marketplace instructions](../../README.md#prefer-stock-pstack) are for stock pstack, not this fork.
 
 ## Pick your models
 
-Run:
+If using the plugin and you want to configure its models, run this in Cursor (`/pstack:setup-pstack` in Claude Code):
 
 ```text
 /setup-pstack
 ```
 
-[`/setup-pstack`](../../skills/setup-pstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.cursor/rules/pstack-models.mdc`, a small rule every pstack skill reads.
+[`/setup-pstack`](../../skills/setup-pstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, and shows you each role (code delegates, judgment, the review panels). It writes `~/.cursor/rules/pstack-models.mdc` in Cursor or `~/.claude/rules/pstack-models.md` in Claude Code. The defaults below use Cursor model names.
 
 The defaults are the same as the `large` budget. Code, prose, and judgment run on Opus 5.5 at `xhigh` reasoning, and the review panels and swarm workers run at `high`. No role runs above `xhigh`. Outside a review panel, Fable 5.2 runs only when you name it for a task or after two Opus 5.5 runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
 
@@ -49,7 +45,7 @@ pstack spends extra tokens on subagents and review panels. That's the price of t
 - Rerun `/setup-pstack` and pick a smaller reasoning budget or cheaper models. A strong model in the main chat with cheaper, faster models in the code roles is a good split.
 - Set a role to `auto` or `inherit-parent` so it runs on the chat's own model.
 - Shorten a panel list. Each entry runs one subagent.
-- Save `/poteto-mode` for work that needs rigor. A small, obvious edit doesn't.
+- For a small, obvious edit, give the exact change. Even in `/poteto-mode` it doesn't need a full playbook.
 
 ## Run your first task
 
@@ -59,8 +55,8 @@ Pick something real but small, and describe it the way you'd describe it to a co
 /poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.
 ```
 
-Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt.
+This matches the Feature playbook. Look for evidence that existing text output didn't change and that the new output parses as JSON. If trying the fork by file path, ask for the same task in plain words.
 
-From here you can type normal follow-ups. To keep `/poteto-mode` on for the whole chat, pick it from the `/` menu with Option+Enter (Mac) or Alt+Enter (Windows) instead of Enter. That makes it a [Custom Mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which stays in context on every turn until you exit it. Custom Modes are available in the Agents Window and the CLI. Plain Enter attaches the skill to one message, and it fades as the chat moves on.
+From here you can type normal follow-ups. In Cursor, if the fork's skill is available in the `/` menu, pick it with Option+Enter (Mac) or Alt+Enter (Windows) to keep it on for the whole chat. That makes it a [Custom Mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode). Plain Enter attaches the skill to one message.
 
 Next: [Route work through `/poteto-mode`](./02-poteto-mode.md).

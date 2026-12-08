@@ -6,16 +6,8 @@ disable-model-invocation: true
 
 # How
 
-Explore the codebase to answer "how does X work?" questions.
+Answer the specific question from the code. Start with a real caller or input and follow it to the decision or effect in question. For “where does this live?”, name the owner, what it knows there, and who calls it. If one call site settles it, stop there.
 
-If the scope is ambiguous, state your interpretation and explore. The user can redirect.
+For a subsystem walkthrough, follow one representative request end to end. Add alternate paths only where they change the answer. A read-only delegate can trace an independent branch; check the cited code and give your own synthesis.
 
-## 1. Explain
-
-Spawn one Task subagent with `subagent_type: generalPurpose` and `readonly: true` that explores and explains in one pass. Give it the user's question and this brief:
-
-> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
-
-## 2. Present
-
-Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+Lead with the answer, point to the evidence, and separate observed behavior from inference. A short ASCII sketch can clarify a handoff better than a catalog of modules. This is an explanation, not permission to change what you found.

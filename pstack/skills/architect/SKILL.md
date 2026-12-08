@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Architect
 
-Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
+Crossing a function boundary does not by itself create a design decision. If the owner and contract are already clear and the edit preserves them, follow the existing shape.
 
-For a large or contested design, run the **arena** skill instead of sketching alone.
+For design work, trace a representative input through its callers to the owner of the changing state. Sketch the public contract and where each decision belongs. Compare plausible alternatives by walking the same hard case through each: who knows the needed facts, who can write, and what must every caller now remember? Recommend the shape that preserves the required behavior with the fewest moving parts.
+
+For a large or contested design where competing implementations would resolve a real uncertainty, use the **arena** skill. An explicit design request calls for the recommendation and its tradeoffs, not implementation unless that was also requested.

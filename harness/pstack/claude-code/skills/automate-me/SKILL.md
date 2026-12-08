@@ -10,6 +10,8 @@ In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md
 
 A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 
+When updating Ray's fork, change the router, worker brief, or playbook that actually makes the decision. [`ray-mode`](../ray-mode/SKILL.md) is only its entry point. Don't add another layer of overrides.
+
 This skill orchestrates three others: an inline mining pass (see step 1), Cursor's built-in `create-skill` (authoring), and the **unslop** skill (prose discipline). It sequences them. It doesn't replace them.
 
 ## Flow
@@ -39,7 +41,7 @@ Survey recent agent conversations within that scope for recurring patterns. Run 
 - Process conventions (worktrees, commits, PRs, review/merge tooling)
 - Meta preferences (fixing skills mid-task, proposing new ones)
 
-Cross-check across slices before elevating a signal. Patterns seen in 2+ slices are high-confidence. Lone signals are weak and usually get dropped.
+Separate explicit instructions from inference. For an inferred preference, look for two independent decisions; a chat, resulting commit and review reply about the same fix count once. Attribute the user's choices, not agent prose or silence. Keep team conventions and tool limitations separate. Keep private evidence out of shared skill text.
 
 ### 2. Ask the user directly
 
@@ -82,11 +84,11 @@ Show the draft to the user and take feedback. Expect multiple iterations. Cut ru
 
 ### 6. Land it
 
-Work in a worktree off main. Commit and open a PR. Don't push to main directly.
+Deliver at the requested scope: a research pass returns findings, a local revision returns the tested diff, and PR delivery follows the target repository's workflow.
 
 ## Guardrails
 
-- **Don't overfit to one conversation.** A preference stated once and contradicted another time is noise. Require multiple instances before codifying it.
+- **Look for exceptions.** When two choices differ, find out what was at stake before making either a rule.
 - **Don't be clever.** Restating other skills' contents, inventing metaphors, or writing "poetic" prose for an agent reader is cost without benefit. Keep it operational.
 - **Reference, don't inline.** Other skills the user relies on should appear as path references, not pasted excerpts. Same for any principle docs they maintain elsewhere.
 - **Keep sections minimal.** Only add a section if the user has a specific, non-default rule there. "Communicate clearly" is not a section. "Short paragraphs. Tables when comparing options. Bullets only when items are genuinely parallel." is.

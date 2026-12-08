@@ -1,8 +1,7 @@
 ### Autopilot-stack
 
-Run the Autopilot-full playbook, but do not merge.
+**Deliver verified PRs for the operator to land. Do not merge or arm auto-merge.** Use the owner, verifier, and monitoring workflow from [Autopilot-full](autopilot-full.md), replacing its landing step with the handoff below. Put this finish line in each worker brief and heartbeat so it survives a restart.
 
-1. **In place of step 5, stop at verified.** Stop when each PR is verified and green at its current head, then hand the PRs to the operator. After the handoff, nobody pushes without the operator's go. Every loop tick prompt names this file, so each tick sees the no-merge rule.
-2. **Stack a PR only when it builds on another PR.** This is the one exception to step 3. Base the PR on the other PR's branch in place of trunk, per `playbooks/opening-a-pr.md`. In place of step 2's rebase onto trunk, each PR rebases onto its parent PR's branch, and the stack root rebases onto trunk. A new head on the lower PR restacks the PRs above it, and a PR whose `git patch-id` the restack leaves unchanged keeps its verdict.
-
-**Reply:** list each PR with its verdict, in place of what merged.
+1. **Build only real dependencies into the stack.** Independent PRs still target trunk. A dependent child targets its parent's branch, so its diff shows only what it adds. Record each parent and head; assign one writer per branch.
+2. **Propagate a parent's change bottom-up.** The child owner restacks onto the updated parent, reports the new head, and waits for checks there. Compare old and new parent-to-child diffs and inspect what changed below: an identical patch can still call changed code. Use [Shipping's evidence rule](shipping.md) to carry valid verdicts and rerun affected lanes. Siblings with no dependency on that branch need no restack.
+3. **Hand off the actual stack.** Re-read the heads, bases, required checks and verdicts. Report links bottom-to-top, noting dependencies, unresolved feedback, and any missing approvals separately from CI. When the requested PRs are verified and green, finish. No more pushes or landing work after handoff without a new assignment.

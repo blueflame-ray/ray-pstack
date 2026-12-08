@@ -14,7 +14,7 @@ When the cause is unclear, ask for findings, not a fix:
 /poteto-mode investigate why background jobs time out every few hours. give me what we know, what data you used, and your best hypotheses. don't change any code yet.
 ```
 
-"don't change any code yet" routes this to the [Investigation playbook](../../skills/poteto-mode/playbooks/investigation.md). It traces the code, adds `/why` for questions about motivation, and returns a cited explanation. For a choice between options, it returns a recommendation with a trade-offs table. Asking "what data you used" makes the agent separate its evidence from its guesses. When the findings point at a fix, start the fix as a new task.
+This is a read-only [Investigation](../../skills/poteto-mode/playbooks/investigation.md) even without “don't change any code yet.” It traces the code, adds `/why` for questions about motivation, and separates the evidence from its best explanation. If it finds a fix, you can discuss that proposal or ask it to proceed in the same chat.
 
 ## Trace behavior with `/how`
 
@@ -22,7 +22,7 @@ When the cause is unclear, ask for findings, not a fix:
 /how do we dedupe notifications? is there an n+1 when we look up subscribers?
 ```
 
-Ask the question you actually have. [`/how`](../../skills/how/SKILL.md) reads the code and answers at the level of a senior engineer onboarding you onto the subsystem, with the runtime flow, the key types, and the non-obvious parts. It starts one read-only subagent that explores the code and writes the explanation.
+[`/how`](../../skills/how/SKILL.md) starts at a real caller and follows the input to the decision you're asking about. If one call site answers the question, it stops there. For a subsystem walkthrough, it traces one request end to end. A read-only delegate can trace an independent branch, but the main agent checks the cited code and explains the result itself.
 
 ## Dig up history with `/why`
 

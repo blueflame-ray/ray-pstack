@@ -1,6 +1,6 @@
-# Verify the result and open a PR
+# Verify the result, then choose how to deliver it
 
-"It compiles" is not evidence. The [Prove It Works principle](../../skills/principle-prove-it-works/SKILL.md) makes the agent check the real artifact before it reports success, and your job is to make "the real artifact" checkable. This page covers stating a finish condition, vetting a measured number, generating a verification skill for your app, formally verifying a property tests rarely reach, opening the PR, and driving it to merged.
+"It compiles" isn't evidence that a retry now writes once. The [Prove It Works principle](../../skills/principle-prove-it-works/SKILL.md) asks for a check of the behavior that changed. An ordinary fix ends with the change and its verification. Opening a PR, discussing feedback, monitoring the branch, and merging are separate requests.
 
 Verification is the slowest step in most agent work, because it's the step that usually waits on a human. Make the agent able to do it, and you stop being the bottleneck. Skip it, and running more agents only gets you more unchecked work to review.
 
@@ -131,7 +131,17 @@ A counterexample in model terms convinces you. The PM or designer who owns the b
 /poteto-mode open the pr. small ordered commits, evidence in the description.
 ```
 
-The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) works from a worktree, rebases the work into small landable commits, cleans the diff, writes a one-minute briefing as the body, and opens the PR ready. Stacked follow-ups beat a growing branch.
+The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) packages the requested change and its verification. The target repository sets the branch, title, PR template, and draft/ready conventions. Opening the PR doesn't also start monitoring it.
+
+## Check status or discuss a review
+
+```text
+/ray-mode check this PR. what is still blocking it?
+```
+
+The [PR review playbook](../../skills/poteto-mode/playbooks/pr-review.md) checks once and reports. If you received comments, it groups duplicates, checks the claims against the current change, and explains the issue and the smallest fix worth making. If you're reviewing someone else's PR, it explains what changes and drafts comments worth sending. Neither request edits code, posts replies, or resolves threads.
+
+“Fix the duplicate-write finding” authorizes that change and its check, not a reply or thread resolution. “Fix all confirmed findings and resolve them” carries that work through verification, pushing the fixes, and replying to and resolving the covered threads. On an outgoing review, “post comments 1 and 3” sends only those comments. The agent doesn't ask for the same decision again.
 
 ## Drive the PR to merge-ready with Babysit
 
@@ -141,22 +151,18 @@ An open PR starts collecting blockers immediately. Checks fail, reviewers commen
 /poteto-mode babysit this pr. get it green.
 ```
 
-Babysit watches the PR, with a bundled watcher on GitHub or the Origin CLI when it's available, and takes blockers in order: conflicts, then review threads, then CI. It never rebases or force-pushes. A conflict or a stale base comes back to you with the branch that needs the rebase. The comment triage is skeptical, because humans and bots file real catches and noise in the same list. A real finding gets a fix, and noise gets dismissed with the disproof posted on the thread. When all you want is status, ask smaller and Babysit answers without starting the loop:
-
-```text
-/poteto-mode check on pr 123. anything outstanding?
-```
-
-Babysit stops at merge-ready. It never merges, even with everything green, because merging is a different decision.
+Babysit watches for changes and handles blockers within the scope you gave it. “Watch CI” reports a failure; “get it green” investigates and fixes patch-caused failures. If the branch conflicts and branch repair isn't in scope, it reports the conflict. Babysitting doesn't include a merge.
 
 ## Land the stack with Shipping
 
-Green is not the same as safe. When you're ready to land, say so:
+“Can this ship?” asks for a readiness check, not a merge. When you're ready to land, say so:
 
 ```text
 /poteto-mode land the stack.
 ```
 
-The [Shipping playbook](../../skills/poteto-mode/playbooks/shipping.md) verifies each PR independently before it arms anything. One fresh agent per PR proves the behavior live, and the agent that judges a change is never the one that wrote it. Then Shipping lands only the contiguous verified run from the bottom, one PR at a time through GitHub by default or Origin when its CLI is available, and reports the first PR that breaks the chain. A verified PR sitting above an unverified one waits, because merging it would pull the gap in underneath.
+The [Shipping playbook](../../skills/poteto-mode/playbooks/shipping.md) checks independent evidence for the patch that will land. A restack can change the commit ID without changing the patch. Compare each PR's diff to its own base: reuse proof if the patch and its relevant inputs are unchanged, and recheck behavior affected by a change.
+
+The agent also checks required CI and approvals at the current head. Passing CI doesn't replace behavioral proof; behavioral proof doesn't waive a required approval. It lands only the named PRs, bottom-up, and confirms each is merged into the intended base before moving to its child. Queued isn't merged.
 
 Next: [Run work while you sleep](./07-overnight.md).

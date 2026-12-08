@@ -1,6 +1,6 @@
 # Steer with principle names
 
-pstack ships 24 principles as individual skills. `/poteto-mode` reads their index at the start of every multi-step task, applies the ones the task triggers, and names each applied principle in its reply along with the decision it changed.
+pstack ships 24 principles as individual skills. `/poteto-mode` uses the ones that change a decision. A short answer doesn't need a list of principle names.
 
 You don't invoke principles. You use their names to steer. Each name points at a complete rule the agent has already read, so one phrase redirects the work more precisely than a paragraph of instructions.
 
@@ -24,7 +24,7 @@ Say two parallel attempts are about to write to the same branch:
 separate before serializing shared state. give each attempt its own worktree, no locks.
 ```
 
-Each phrase lands because the rule behind it is specific. The agent still has to say, in its reply, which decision the rule changed. A principle citation with no decision behind it means the agent named the rule without applying it.
+Each phrase points to a specific decision. For the parallel attempts, look for separate worktrees, not a citation saying the agent considered shared state.
 
 ## The 24, briefly
 
@@ -39,7 +39,7 @@ The core principles decide how much to build and when to rethink the design:
 - [Outcome-Oriented Execution](../../skills/principle-outcome-oriented-execution/SKILL.md) converges rewrites on the target design instead of preserving throwaway compatibility states.
 - [Experience First](../../skills/principle-experience-first/SKILL.md) chooses the user's result over implementation convenience.
 - [Exhaust the Design Space](../../skills/principle-exhaust-the-design-space/SKILL.md) builds two or three competing prototypes when there's no precedent.
-- [Build the Lever](../../skills/principle-build-the-lever/SKILL.md) builds the script that does or proves the work, so a reviewer can rerun it. When an agent keeps doing the same thing by hand, have it write the tool or skill it wishes it had. If a script can do a step the same way every time, use the script, and save agents for the judgment calls.
+- [Build the Lever](../../skills/principle-build-the-lever/SKILL.md) starts with the test or command you already have. Build a tool when there's a gap in what you can prove, or the same manual work keeps coming back.
 
 The architecture principles decide where state, validation, and compatibility live:
 
@@ -61,7 +61,7 @@ The verification principles define what counts as proof:
 The delegation principles keep parallel work sane:
 
 - [Guard the Context Window](../../skills/principle-guard-the-context-window/SKILL.md) routes bulk reading to subagents and keeps findings in the main chat.
-- [Never Block on the Human](../../skills/principle-never-block-on-the-human/SKILL.md) proceeds on reversible work and presents the result.
+- [Never Block on the Human](../../skills/principle-never-block-on-the-human/SKILL.md) avoids asking about facts the agent can check or decisions you've already made. A choice that changes scope or behavior is still yours.
 
 And one meta principle:
 

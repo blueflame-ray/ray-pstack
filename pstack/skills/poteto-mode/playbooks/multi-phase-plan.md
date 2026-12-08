@@ -1,11 +1,9 @@
 ### Multi-phase or multi-PR plan
 
-**You own the plan, not the code. The plan is a checklist an owner runs box by box and the operator audits from the evidence.** The plan is the deliverable. Do not implement.
+**The plan is the deliverable.** Return it in the conversation unless the user asked for a plan file. Planning does not authorize implementation, prototype edits or opening PRs.
 
-1. When the change is one or two files with an obvious approach, skip the plan. Say so and stop.
-2. Settle open questions by prototype before you write, per `playbooks/prototype.md`. Ask the operator only about a product or preference call that no run can settle.
-3. Write the plan file. Open with what changes, the PR ids in landing order, and the dependency graph, which says which PRs are independent and branch from trunk, which wait for which, and the files each may touch. Then one section per PR. One PR is one change with its own evidence (the **sequence-verifiable-units** principle skill). Each section has checkboxes for what it depends on, the files it edits, the one change it builds, the result you see, and its verification.
-4. Tests alone are not sufficient verification. A PR is verified only when its unit, live, and perf boxes are all checked. Each live box drives the real surface with a concrete scenario and a pass predicate. The perf box names the metric, the probe, the trunk baseline measured first, and the number that fails. A PR that changes an interaction waits for the operator's review before merge.
-5. Hand back the plan path and stop. Execution starts on the operator's explicit go.
-
-**Reply:** the plan path, the PR ids with their dependencies and the review-gated set, and what stays unproven.
+1. Trace the relevant code and callers. What must be true at the end, and what must keep working during the transition? If a single edit suffices, say which edit and how to check it. Don't manufacture phases.
+2. Resolve facts from the code and available evidence. For an unsettled product, ownership or scope choice, explain the consequence, recommend a direction and wait before treating it as decided. If an experiment would settle a technical unknown, specify the smallest probe and how its result changes the plan.
+3. Give each phase one checkable outcome. Name its owner or affected files, what it depends on, and which work can run independently. Put shared contracts before their consumers. For a requested PR stack, show landing order and which PRs branch independently; phases need not otherwise be PRs.
+4. Choose proof for the risk in each phase. A caller migration might compare old and new results on the same input; a change to shared writes might force two writers to overlap or retry after an interrupted write. A performance claim needs a comparable baseline, metric and target. State what result would fail the check. Don't assign every kind of test to every phase.
+5. Hand back the plan and note what is still unproven. When the user says go, execute the agreed phases without asking again at each boundary.
