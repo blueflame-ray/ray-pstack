@@ -1,5 +1,7 @@
 # Cursor plugins
 
+**Looking for Ray's pstack?** Start with [Ray mode](./pstack/skills/ray-mode/SKILL.md). It uses [Lauren Tan's pstack](./pstack/README.md) for the playbooks and changes how the agent proposes fixes, proves behavior, and handles review. From a checkout, ask your agent: “Use `pstack/skills/ray-mode/SKILL.md` for this task.” No global install is needed.
+
 Official Cursor plugins for popular developer tools, frameworks, and SaaS products. Each plugin is a standalone directory at the repository root with its own `.cursor-plugin/plugin.json` manifest.
 
 ## Plugins

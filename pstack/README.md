@@ -1,5 +1,7 @@
 # pstack
 
+**Ray's fork:** Select [`/ray-mode`](./skills/ray-mode/SKILL.md) for the full pstack playbook set with Ray's working defaults. Try “Why did a cancelled job still write its result?” first as a question, then ask for a fix: the first pass should explain without editing. Lauren's original mode is unchanged. The installation instructions below refer to upstream; to use Ray's mode, load this fork instead. Without installing anything, give your coding agent the path to `skills/ray-mode/SKILL.md` in this plugin and ask it to follow that file.
+
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
 
 there's a growing sense that ai writes too much slop code. i agree. i don't want to ship like a team of twenty slop artists. throughput without quality is not a goal i aspire to. if you want to go fast, go deep first. 
